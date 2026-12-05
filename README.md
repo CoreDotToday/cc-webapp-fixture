@@ -1,0 +1,10 @@
+# Web app deployment fixture
+
+A minimal Next.js app used to test deployments.
+
+- `/` — default page
+- `/ssr` — server-rendered page
+- `/api/hello` — returns `GREETING` (runtime) and `NEXT_PUBLIC_VALUE` (build time)
+- `/api/slow?ms=N` — answers after N milliseconds (max 5000)
+
+Branch `broken-start` exits at startup on purpose, to test automatic rollback.
