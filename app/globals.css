@@ -1,49 +1,234 @@
+/* 코어닷 클라우드 포털(cloud.core.today)과 같은 색·글자 체계. 라이트 테마 전용. 웹 글꼴은 내려받지 않는다. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #1e2124;
+  --muted: #464c53;
+  --subtle: #58616a;
+  --line: #cdd1d5;
+  --line-soft: #e6e8ea;
+  --canvas: #f4f5f6;
+  --surface: #ffffff;
+  --brand: #256ef4;
+  --brand-strong: #0b50d0;
+  --brand-soft: #ecf2fe;
+  --navy: #0b318f;
+  --good: #228738;
+  --good-soft: #eaf6ec;
+
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 html {
   height: 100%;
 }
 
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
 body {
   min-height: 100%;
   display: flex;
   flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--ink);
+  background: var(--surface);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  word-break: keep-all;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
 }
 
 a {
-  color: inherit;
+  color: var(--brand-strong);
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--canvas);
+  border: 1px solid var(--line-soft);
+  border-radius: 4px;
+  padding: 0.05em 0.35em;
+}
+
+.container {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* 머리글 */
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+.brand img {
+  display: block;
+  height: 25px;
+  width: auto;
+}
+
+.brand__divider {
+  width: 1px;
+  height: 18px;
+  background: var(--line);
+}
+
+.brand__name {
+  font-weight: 700;
+  font-size: 0.9375rem;
+}
+
+.site-header__link {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-header__link:hover {
+  color: var(--ink);
+}
+
+/* 꼬리글 */
+.site-footer {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  background: var(--canvas);
+  padding: 24px 0;
+  font-size: 0.875rem;
+  color: var(--subtle);
+}
+
+/* /ssr · /action 같은 확인용 화면 */
+.check-page {
+  padding: 48px 0 72px;
+}
+
+.check-page h1 {
+  font-size: 1.75rem;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+
+.check-page .lead {
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+
+.check-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 20px 24px;
+  background: var(--surface);
+}
+
+.check-card + .check-card {
+  margin-top: 16px;
+}
+
+.check-card dt {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--subtle);
+}
+
+.check-card dd {
+  margin-bottom: 12px;
+}
+
+.check-card dd:last-child {
+  margin-bottom: 0;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+.check-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.check-form input {
+  flex: 1 1 240px;
+  height: 44px;
+  padding: 0 12px;
+  font: inherit;
+  border: 1px solid var(--line-strong, #8a949e);
+  border-radius: 6px;
+}
+
+.check-form button,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 18px;
+  font: inherit;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid var(--brand);
+  background: var(--brand);
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.check-form button:hover,
+.button:hover {
+  background: var(--brand-strong);
+  border-color: var(--brand-strong);
+}
+
+.button--ghost {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.button--ghost:hover {
+  background: var(--canvas);
+  border-color: var(--line);
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 28px;
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 600px) {
+  .brand__divider,
+  .brand__name {
+    display: none;
   }
 }
